@@ -81,6 +81,7 @@ export abstract class Produtos {
         console.log("\n\n*****************************************************");
         console.log("Dados do Produto:");
         console.log("*****************************************************");
+        console.log("Codigo do Produto: " + this._codigo);
         console.log("Nome do Produto: " + this._nome);
         console.log("Preco: " + this._preco.toFixed(2));
         console.log("Estoque: " + this._estoque);

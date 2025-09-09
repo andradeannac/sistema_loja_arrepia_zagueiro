@@ -9,7 +9,7 @@ export function main() {
     let produtos: ProdutosController = new ProdutosController();
 
     // variaveis auxiliares
-    let preco, estoque, tipo, codigo: number;
+    let preco, estoque, tipo, codigo, qtd: number;
     let nome, tamanho: string;
     const tiposProdutos = ["Vestuario","Acessorios"];
 
@@ -27,7 +27,7 @@ export function main() {
     produtos.cadastrar(a1);
 
     let a2: Acessorios = new Acessorios(produtos.gerarCodigo(), "Boné do Castanhal", 300, 1, 1);
-    produtos.cadastrar(a1);
+    produtos.cadastrar(a2);
 
     produtos.listarTodas();
 
@@ -105,12 +105,39 @@ export function main() {
             case 3:
                 console.log(colors.fg.whitestrong, 
                     "\n\nConsultar Produto - por codigo\n\n", colors.reset);
-
+                    codigo = readlinesync.questionInt("digite o codigo do produto: ");
+                    produtos.procurarPorCodigo(codigo);
                 keyPress()
                 break;
             case 4:
                 console.log(colors.fg.whitestrong, 
                     "\n\nAtualizar dados do Produto\n\n", colors.reset);
+                codigo = readlinesync.questionInt("Digite o codigo do produto: ");
+
+                let produto = produtos.buscarNoArray(codigo);
+
+                if(produto != null){
+                    nome = readlinesync.question("Digite o nome do produto: ");
+
+                    preco = readlinesync.questionFloat("Digite o preco do produto (R$): ");
+
+                    tipo = produto.tipo;
+
+                    estoque = readlinesync.questionInt("Digite a quantidade de estoque disponivel: ");
+
+                    switch(tipo){
+                        case 1:
+                            tamanho = readlinesync.question("Digite o tamanho do produto: ");
+                            produtos.cadastrar(
+                                new Vestuario(codigo, nome, preco, estoque, tipo, tamanho)
+                            );
+                        break
+                        case 2:
+                            produtos.cadastrar(
+                                new Acessorios(codigo, nome, preco, estoque, tipo)
+                            );
+                        }
+                }
 
                 keyPress()
                 break;
@@ -118,11 +145,19 @@ export function main() {
                 console.log(colors.fg.whitestrong, 
                     "\n\nApagar um Produto\n\n", colors.reset);
 
+                    codigo = readlinesync.questionInt("Digite o numero do produto a ser deletado: ");
+                    produtos.deletar(codigo);
+
                 keyPress()
                 break;
             case 6:
                 console.log(colors.fg.whitestrong, 
                     "\n\nVender Produto\n\n", colors.reset);
+                    codigo = readlinesync.questionInt("Digite o codigo do produto: ");
+
+                    qtd = readlinesync.questionInt("Digite a qtd vendida: ");
+
+                    produtos.vender(codigo, qtd);
 
                 keyPress()
                 break;
